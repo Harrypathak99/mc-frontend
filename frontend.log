@@ -1,0 +1,31 @@
+
+> frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.191:3000
+- Environments: .env.local
+✓ Ready in 5.7s
+✓ Running next.config.ts took 1192ms
+
+ GET / 200 in 650ms (next.js: 302ms, application-code: 348ms)
+ GET /dashboard 200 in 237ms (next.js: 71ms, proxy.ts: 116ms, application-code: 50ms)
+ GET /new 200 in 82ms (next.js: 56ms, application-code: 26ms)
+ GET /editor 200 in 129ms (next.js: 88ms, application-code: 41ms)
+ GET /editor 200 in 393ms (next.js: 8ms, application-code: 385ms)
+ GET /editor 200 in 74ms (next.js: 8ms, application-code: 66ms)
+ GET /editor 200 in 108ms (next.js: 10ms, application-code: 97ms)
+ GET /map/p_msm0v3gv54rub 200 in 646ms (next.js: 566ms, application-code: 80ms)
+ GET /map/p_msm0v3gv54rub 200 in 83ms (next.js: 22ms, application-code: 61ms)
+ GET /map/p_msm0v3gv54rub 200 in 89ms (next.js: 28ms, application-code: 61ms)
+ GET /map/p_msm0v3gv54rub 200 in 95ms (next.js: 6ms, application-code: 90ms)
+ GET /map/p_msm0v3gv54rub 200 in 91ms (next.js: 27ms, application-code: 64ms)
+ GET /map/p_msm0v3gv54rub 200 in 67ms (next.js: 4ms, application-code: 63ms)
+ GET /map/p_msm0v3gv54rub 200 in 77ms (next.js: 19ms, application-code: 58ms)
+ GET /map/p_msm0v3gv54rub 200 in 71ms (next.js: 5ms, application-code: 65ms)
+ GET /map/p_msm0v3gv54rub 200 in 139ms (next.js: 31ms, application-code: 108ms)
+ GET /map/p_msm0v3gv54rub 200 in 71ms (next.js: 5ms, application-code: 67ms)
+ GET / 200 in 80ms (next.js: 6ms, application-code: 74ms)
+ GET /map/p_msm0v3gv54rub 200 in 74ms (next.js: 16ms, application-code: 58ms)
+ GET /map/p_msm0v3gv54rub 200 in 75ms (next.js: 4ms, application-code: 71ms)

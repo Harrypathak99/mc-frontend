@@ -1,0 +1,52 @@
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <LoadingBoundary name="editor/" loading={null}>
+      <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+        <RedirectBoundary>
+          <RedirectErrorBoundary router={{...}}>
+            <InnerLayoutRouter url="/editor" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+              <SegmentViewNode type="page" pagePath="editor/pag...">
+                <SegmentTrieNode>
+                <ClientPageRoot Component={function EditorPage} serverProvidedParams={{...}}>
+                  <EditorPage params={Promise} searchParams={Promise}>
+                    <EditorWorkspace initialDocument={{version:1, ...}} guest={true}>
+                      <EditorProvider initialDocument={{version:1, ...}}>
+                        <WorkspaceInner projectId={undefined} guest={true}>
+                          <EditorShell onSave={function handleSave} guest={true}>
+                            <div
++                             className="flex h-dvh flex-col overflow-hidden bg-background"
+-                             className="flex h-dvh items-center justify-center"
+                            >
++                             <header className="flex h-14 shrink-0 items-center gap-3 border-b px-3">
+-                             <svg viewBox="0 0 32 32" aria-hidden="true" className="shrink-0 size-10 animate-pulse">
+                              ...
+              ...
+            ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at header (<anonymous>)
+    at EditorShell (components/editor/editor-shell.tsx:29:7)
+    at WorkspaceInner (components/editor/editor-workspace.tsx:24:10)
+    at EditorWorkspace (components/editor/editor-workspace.tsx:30:7)
+    at EditorPage (app/editor/page.tsx:40:10)
+  27 |     <div className="flex h-dvh flex-col overflow-hidden bg-background">
+  28 |       {/* Top toolbar */}
+> 29 |       <header className="flex h-14 shrink-0 items-center gap-3 border-b px-3">
+     |       ^
+  30 |         <Link href="/" className="flex items-center gap-2">
+  31 |           <Brand variant="mark" markClassName="size-7" />
+  32 |         </Link>
+^C
